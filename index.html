@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hoo (Paul) Kang - AI Consultant & Technology Enthusiast. Exploring artificial intelligence, photography, business building, and problem-solving.">
+    <title>Hoo (Paul) Kang - AI Consultant & Technology Enthusiast</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f8f8;
+            --text-primary: #1a1a1a;
+            --text-secondary: #666666;
+            --accent-primary: #2563eb;
+            --accent-hover: #1d4ed8;
+            --border-color: #e5e5e5;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 17px;
+            line-height: 1.7;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Crimson Pro', Georgia, serif;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 0.75em;
+            color: var(--text-primary);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 2.25rem;
+            margin-top: 2.5em;
+            margin-bottom: 1em;
+            padding-bottom: 0.5em;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-top: 1.5em;
+            margin-bottom: 0.75em;
+        }
+
+        p {
+            margin-bottom: 1.25em;
+        }
+
+        a {
+            color: var(--accent-primary);
+            text-decoration: none;
+            transition: color 0.2s ease, border-color 0.2s ease;
+            border-bottom: 1px solid transparent;
+        }
+
+        a:hover {
+            color: var(--accent-hover);
+            border-bottom-color: var(--accent-hover);
+        }
+
+        .container {
+            max-width: 740px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header Section */
+        header {
+            padding: 60px 0 40px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 60px;
+        }
+
+        .profile-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            font-weight: 600;
+            box-shadow: var(--shadow-md);
+            animation: fadeInScale 0.6s ease-out;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .name {
+            margin-bottom: 0.3em;
+            animation: fadeInUp 0.6s ease-out 0.1s both;
+        }
+
+        .tagline {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+            margin-bottom: 25px;
+            animation: fadeInUp 0.6s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.6s ease-out 0.3s both;
+        }
+
+        .social-link {
+            padding: 10px 24px;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        .social-link:hover {
+            background-color: var(--accent-primary);
+            color: white;
+            border-color: var(--accent-primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* About Section */
+        .about-section {
+            margin-bottom: 60px;
+        }
+
+        .about-content {
+            font-size: 1.15rem;
+            line-height: 1.8;
+        }
+
+        .interests {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .interest-tag {
+            padding: 8px 18px;
+            background-color: var(--bg-secondary);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+        }
+
+        .interest-tag:hover {
+            background-color: var(--accent-primary);
+            color: white;
+            border-color: var(--accent-primary);
+            transform: translateY(-2px);
+        }
+
+        /* Recommendations Section */
+        .recommendations-section {
+            margin-bottom: 60px;
+        }
+
+        .recommendation-categories {
+            display: grid;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .category {
+            padding: 30px;
+            background-color: var(--bg-secondary);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .category:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .category h3 {
+            margin-top: 0;
+            color: var(--accent-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .category-icon {
+            font-size: 1.5rem;
+        }
+
+        .product-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .product-item {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .product-item:last-child {
+            border-bottom: none;
+        }
+
+        .product-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .product-link::after {
+            content: "→";
+            opacity: 0;
+            transform: translateX(-5px);
+            transition: all 0.2s ease;
+        }
+
+        .product-link:hover::after {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Blog Section */
+        .blog-section {
+            margin-bottom: 60px;
+        }
+
+        .blog-placeholder {
+            padding: 40px;
+            background-color: var(--bg-secondary);
+            border-radius: 8px;
+            text-align: center;
+            border: 2px dashed var(--border-color);
+            margin-top: 30px;
+        }
+
+        .blog-placeholder h3 {
+            margin-bottom: 15px;
+        }
+
+        .blog-placeholder p {
+            color: var(--text-secondary);
+            margin-bottom: 0;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 80px;
+            padding: 40px 0;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 1.75rem;
+            }
+
+            .container {
+                padding: 30px 16px;
+            }
+
+            header {
+                padding: 40px 0 30px;
+                margin-bottom: 40px;
+            }
+
+            .profile-image {
+                width: 150px;
+                height: 150px;
+                font-size: 3rem;
+            }
+
+            .about-content {
+                font-size: 1.05rem;
+            }
+
+            .category {
+                padding: 20px;
+            }
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Selection color */
+        ::selection {
+            background-color: var(--accent-primary);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="profile-image">HK</div>
+            <h1 class="name">Hoo (Paul) Kang</h1>
+            <p class="tagline">AI Consultant & Technology Enthusiast</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/hookang/" target="_blank" rel="noopener noreferrer" class="social-link">LinkedIn</a>
+            </div>
+        </header>
+
+        <!-- About Section -->
+        <section class="about-section">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <p>Welcome! I'm passionate about leveraging technology to solve real-world problems and create meaningful impact. My work spans artificial intelligence, business consulting, and building innovative solutions that bridge the gap between cutting-edge technology and practical applications.</p>
+                
+                <p>When I'm not deep in code or strategizing with clients, you'll find me exploring the world through my camera lens, experimenting with new technologies, or working on creative projects that challenge conventional thinking.</p>
+                
+                <p>I believe in continuous learning, thoughtful problem-solving, and the power of well-designed systems to transform how we work and live.</p>
+            </div>
+
+            <div class="interests">
+                <span class="interest-tag">🤖 Artificial Intelligence</span>
+                <span class="interest-tag">💻 Technology</span>
+                <span class="interest-tag">📸 Photography</span>
+                <span class="interest-tag">🚀 Business Building</span>
+                <span class="interest-tag">💡 Problem Solving</span>
+                <span class="interest-tag">🎨 Creating Things</span>
+                <span class="interest-tag">📊 Consulting</span>
+            </div>
+        </section>
+
+        <!-- Recommendations Section -->
+        <section class="recommendations-section">
+            <h2>Recommendations</h2>
+            <p>Here are some of my favorite tools, gear, and resources that have made a significant impact on my work and life. These are things I actually use and recommend.</p>
+
+            <div class="recommendation-categories">
+                <!-- Tech Category -->
+                <div class="category">
+                    <h3><span class="category-icon">💻</span> Tech & Productivity</h3>
+                    <ul class="product-list">
+                        <li class="product-item">
+                            <a href="https://www.amazon.com/s?k=mechanical+keyboard&tag=youraffiliateID" target="_blank" rel="noopener noreferrer" class="product-link">
+                                <span>Premium Mechanical Keyboards</span>
+                            </a>
+                        </li>
+                        <li class="product-item">
+                            <a href="https://www.amazon.com/s?k=noise+cancelling+headphones&tag=youraffiliateID" target="_blank" rel="noopener noreferrer" class="product-link">
+                                <span>Noise-Cancelling Headphones</span>
+                            </a>
+                        </li>
+                        <li class="product-item">
+                            <a href="https://www.amazon.com/s?k=ultrawide+monitor&tag=youraffiliateID" target="_blank" rel="noopener noreferrer" class="product-link">
+                                <span>Ultrawide Monitors</span>
+                            </a>
+                        </li>
+                        <li class="product-item">
+                            <a href="https://www.amazon.com/s?k=standing+desk&tag=youraffiliateID" target="_blank" rel="noopener noreferrer" class="product-link">
+                                <span>Adjustable Standing Desks</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Camera Category -->
+                <div class="category">
+                    <h3><span class="category-icon">📸</span> Photography Gear</h3>
+                    <ul class="product-list">
+                        <li class="product-item">
+                            <a href="https://www.amazon.com/s?k=mirrorless+camera&tag=youraffiliateID" target="_blank" rel="noopener noreferrer" class="product-link">
+                                <span>Mirrorless Cameras</span>
+                            </a>
+                        </li>
+                        <li class="product-item">
+                            <a href="https://www.amazon.com/s?k=camera+lens+kit&tag=youraffiliateID" target="_blank" rel="noopener noreferrer" class="product-link">
+                                <span>Versatile Lens Kits</span>
+                            </a>
+                        </li>
+                        <li class="product-item">
+                            <a href="https://www.amazon.com/s?k=camera+tripod&tag=youraffiliateID" target="_blank" rel="noopener noreferrer" class="product-link">
+                                <span>Professional Tripods</span>
+                            </a>
+                        </li>
+                        <li class="product-item">
+                            <a href="https://www.amazon.com/s?k=camera+bag&tag=youraffiliateID" target="_blank" rel="noopener noreferrer" class="product-link">
+                                <span>Camera Bags & Cases</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Books Category -->
+                <div class="category">
+                    <h3><span class="category-icon">📚</span> Books</h3>
+                    <ul class="product-list">
+                        <li class="product-item">
+                            <a href="https://www.amazon.com/Thinking-Fast-Slow-Daniel-Kahneman/dp/0374533555?tag=youraffiliateID" target="_blank" rel="noopener noreferrer" class="product-link">
+                                <span>Thinking, Fast and Slow</span>
+                            </a>
+                        </li>
+                        <li class="product-item">
+                            <a href="https://www.amazon.com/Zero-One-Notes-Startups-Future/dp/0804139296?tag=youraffiliateID" target="_blank" rel="noopener noreferrer" class="product-link">
+                                <span>Zero to One - Peter Thiel</span>
+                            </a>
+                        </li>
+                        <li class="product-item">
+                            <a href="https://www.amazon.com/Deep-Work-Focused-Success-Distracted/dp/1455586692?tag=youraffiliateID" target="_blank" rel="noopener noreferrer" class="product-link">
+                                <span>Deep Work - Cal Newport</span>
+                            </a>
+                        </li>
+                        <li class="product-item">
+                            <a href="https://www.amazon.com/Life-3-0-Being-Artificial-Intelligence/dp/1101946598?tag=youraffiliateID" target="_blank" rel="noopener noreferrer" class="product-link">
+                                <span>Life 3.0 - Max Tegmark</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Household Category -->
+                <div class="category">
+                    <h3><span class="category-icon">🏠</span> Household Essentials</h3>
+                    <ul class="product-list">
+                        <li class="product-item">
+                            <a href="https://www.amazon.com/s?k=air+purifier&tag=youraffiliateID" target="_blank" rel="noopener noreferrer" class="product-link">
+                                <span>HEPA Air Purifiers</span>
+                            </a>
+                        </li>
+                        <li class="product-item">
+                            <a href="https://www.amazon.com/s?k=smart+home+hub&tag=youraffiliateID" target="_blank" rel="noopener noreferrer" class="product-link">
+                                <span>Smart Home Hubs</span>
+                            </a>
+                        </li>
+                        <li class="product-item">
+                            <a href="https://www.amazon.com/s?k=robot+vacuum&tag=youraffiliateID" target="_blank" rel="noopener noreferrer" class="product-link">
+                                <span>Robot Vacuums</span>
+                            </a>
+                        </li>
+                        <li class="product-item">
+                            <a href="https://www.amazon.com/s?k=quality+coffee+maker&tag=youraffiliateID" target="_blank" rel="noopener noreferrer" class="product-link">
+                                <span>Premium Coffee Makers</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Section -->
+        <section class="blog-section">
+            <h2>Blog</h2>
+            <div class="blog-placeholder">
+                <h3>Coming Soon</h3>
+                <p>I'm currently working on sharing insights about AI, technology, and the lessons learned from building businesses and solving complex problems. Stay tuned!</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2026 Hoo (Paul) Kang. All rights reserved.</p>
+            <p>Built with care and hosted on GitHub Pages.</p>
+            <p style="margin-top: 20px; font-size: 0.85rem; opacity: 0.8;">This site is an Amazon Associate, and purchases through Amazon links may earn an affiliate commission.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Add smooth scroll behavior for any internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add fade-in animation on scroll for categories
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.category').forEach((category, index) => {
+            category.style.opacity = '0';
+            category.style.transform = 'translateY(20px)';
+            category.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+            observer.observe(category);
+        });
+    </script>
+</body>
+</html>
